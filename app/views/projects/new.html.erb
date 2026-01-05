@@ -1,0 +1,51 @@
+<% content_for :title, "New Project" %>
+
+<div class="w-full max-w-2xl mx-auto">
+  <h1 class="text-4xl font-pixel text-primary mb-8">New Project</h1>
+
+  <%= form_with model: @project, local: true, class: "space-y-6", data: { controller: "project-form" } do |f| %>
+    <% if @project.errors.any? %>
+      <div class="alert alert-error">
+        <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div>
+          <h3 class="font-bold">Error</h3>
+          <ul class="text-sm mt-2">
+            <% @project.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="form-control">
+      <%= f.label :name, class: "label font-pixel text-sm" %>
+      <%= f.text_field :name, class: "input input-bordered w-full", placeholder: "Project name" %>
+    </div>
+
+    <div class="form-control">
+      <%= f.label :color, class: "label font-pixel text-sm" %>
+      <div class="flex gap-4 items-center">
+        <%= f.text_field :color, 
+            class: "input input-bordered w-full uppercase", 
+            placeholder: "#FF6B35", 
+            maxlength: 7,
+            data: { 
+              project_form_target: "colorInput",
+              action: "input->project-form#updatePreview"
+            } %>
+        <div id="color-preview" 
+             class="w-16 h-12 border-2 border-neutral-300 rounded bg-white shadow-sm transition-colors duration-200"
+             data-project-form-target="colorPreview"></div>
+      </div>
+      <p class="text-xs text-neutral-600 mt-2">Enter a hex color code (e.g., #FF6B35)</p>
+    </div>
+
+    <div class="flex gap-4 pt-4">
+      <%= f.submit "Create Project", class: "btn btn-primary" %>
+      <%= link_to "Cancel", projects_path, class: "btn btn-neutral" %>
+    </div>
+  <% end %>
+</div>

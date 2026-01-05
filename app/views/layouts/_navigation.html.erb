@@ -1,0 +1,16 @@
+<nav class="sticky top-0 z-50 bg-base-100 border-b-2 border-base-300 shadow-sm">
+  <div class="container mx-auto px-5">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-2">
+        <%= link_to root_path, class: "hover:scale-105 transition-transform duration-200" do %>
+          <h1 class="text-2xl font-pixel text-primary hover:text-secondary transition-colors duration-200">Timely</h1>
+        <% end %>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <%= link_to "Home", root_path, class: "text-base-content hover:text-primary hover:underline transition-all duration-200 font-medium py-2" %>
+        <%= link_to "Projects", projects_path, class: "text-base-content hover:text-primary hover:underline transition-all duration-200 font-medium py-2" %>
+      </div>
+    </div>
+  </div>
+</nav>

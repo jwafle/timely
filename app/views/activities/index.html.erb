@@ -1,0 +1,46 @@
+<% content_for :title, "Activities" %>
+
+<div class="w-full">
+  <h1 class="text-4xl font-pixel text-primary mb-8">Activities</h1>
+
+  <% if @activities.any? %>
+    <div class="bg-base-100 shadow-md border-2 border-neutral-300 rounded-lg overflow-hidden">
+      <table class="table table-zebra">
+        <thead>
+          <tr class="bg-base-200">
+            <th class="font-pixel text-sm">Activity</th>
+            <th class="font-pixel text-sm">Project</th>
+            <th class="font-pixel text-sm">Duration</th>
+            <th class="font-pixel text-sm">Start Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @activities.each do |activity| %>
+            <tr class="hover:bg-base-200 transition-colors duration-150">
+              <td class="font-medium"><%= activity.name %></td>
+              <td>
+                <% if activity.project %>
+                  <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full project-color-dot" style="background-color: <%= activity.project.color %>;"></div>
+                    <%= activity.project.name %>
+                  </div>
+                <% else %>
+                  <span class="text-neutral-500">No project</span>
+                <% end %>
+              </td>
+              <td class="font-pixel text-sm"><%= format_duration(activity.duration) %></td>
+              <td class="text-sm text-neutral-600"><%= activity.start_time.strftime("%b %d, %Y %I:%M %p") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="text-center py-16">
+      <div class="text-6xl mb-4">📊</div>
+      <p class="text-lg text-neutral-600">No activities yet</p>
+      <p class="text-sm text-neutral-500 mt-2 mb-6">Start tracking your first activity from the home page!</p>
+      <%= link_to "Go to Home", root_path, class: "btn btn-primary btn-lg" %>
+    </div>
+  <% end %>
+</div>

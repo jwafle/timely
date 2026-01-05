@@ -1,0 +1,39 @@
+<div class="w-full">
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-4xl font-pixel text-primary"><%= @activity.name %></h1>
+    <%= link_to "Back to Activities", activities_path, class: "btn btn-neutral" %>
+  </div>
+
+  <div class="bg-base-100 shadow-md border-2 border-neutral-300 rounded-lg p-8 space-y-6">
+    <div>
+      <span class="font-pixel text-sm text-neutral-600">Activity</span>
+      <p class="text-xl"><%= @activity.name %></p>
+    </div>
+
+    <% if @activity.project %>
+      <div>
+        <span class="font-pixel text-sm text-neutral-600">Project</span>
+        <div class="flex items-center gap-3">
+          <div class="w-6 h-6 rounded-full project-color-dot" style="background-color: <%= @activity.project.color %>;"></div>
+          <p class="text-xl"><%= @activity.project.name %></p>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="bg-base-200 p-6 rounded-lg">
+      <span class="font-pixel text-sm text-neutral-600">Duration</span>
+      <p class="text-3xl font-pixel text-primary mt-2"><%= format_duration(@activity.duration) %></p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div>
+        <span class="font-pixel text-sm text-neutral-600">Start Time</span>
+        <p class="text-lg"><%= @activity.start_time.strftime("%b %d, %Y %I:%M:%S %p") %></p>
+      </div>
+      <div>
+        <span class="font-pixel text-sm text-neutral-600">End Time</span>
+        <p class="text-lg"><%= @activity.end_time ? @activity.end_time.strftime("%b %d, %Y %I:%M:%S %p") : "In progress" %></p>
+      </div>
+    </div>
+  </div>
+</div>
